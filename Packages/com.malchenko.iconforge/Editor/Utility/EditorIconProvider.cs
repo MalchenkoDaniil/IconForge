@@ -7,7 +7,11 @@ namespace IconForge.Editor
 {
     public sealed class EditorIconProvider
     {
-        private const string IconsFolder = "Assets/Editor/Icons";
+        private static readonly string[] IconFolders =
+        {
+            "Packages/com.yourname.iconforge/Editor/Icons",
+            "Assets/Editor/Icons"
+        };
         private const string IconExtension = ".png";
 
         private readonly Dictionary<string, Texture2D> _icons = new Dictionary<string, Texture2D>();
@@ -39,11 +43,14 @@ namespace IconForge.Editor
 
         private static Texture2D Load(string name)
         {
-            var direct = AssetDatabase.LoadAssetAtPath<Texture2D>($"{IconsFolder}/{name}{IconExtension}");
-
-            if (direct != null)
+            foreach (var folder in IconFolders)
             {
-                return direct;
+                var direct = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/{name}{IconExtension}");
+
+                if (direct != null)
+                {
+                    return direct;
+                }
             }
 
             foreach (var guid in AssetDatabase.FindAssets($"{name} t:Texture2D"))

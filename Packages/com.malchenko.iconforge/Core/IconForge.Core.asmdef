@@ -2,7 +2,7 @@
     "name": "IconForge.Core",
     "rootNamespace": "IconForge",
     "references": [],
-    "includePlatforms": [],
+    "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
